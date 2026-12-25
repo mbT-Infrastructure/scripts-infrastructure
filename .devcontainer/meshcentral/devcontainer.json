@@ -1,0 +1,26 @@
+{
+    "name": "DevContainer Meshcentral",
+    "image": "docker.io/madebytimo/scripts-infrastructure-meshcentral",
+    "remoteUser": "root",
+    "runArgs": ["--tmpfs", "/tmp:exec"],
+    "remoteEnv": {
+        "SERVER_USERNAME": "${localEnv:MESHCENTRAL_USERNAME}",
+        "SERVER_PASSWORD": "${localEnv:MESHCENTRAL_PASSWORD}",
+        "SERVER_URL": "${localEnv:MESHCENTRAL_URL}"
+    },
+    "postCreateCommand": {
+        "install-scripts": "bash -c 'cp -v ${containerWorkspaceFolder}/scripts/{configure,install,maintenance}-* /usr/local/bin/'"
+    },
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "foxundermoon.shell-format",
+                "mads-hartmann.bash-ide-vscode",
+                "mhutchie.git-graph",
+                "streetsidesoftware.code-spell-checker",
+                "streetsidesoftware.code-spell-checker-german",
+                "timonwong.shellcheck"
+            ]
+        }
+    }
+}
