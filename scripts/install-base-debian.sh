@@ -30,6 +30,7 @@ done
 "${SCRIPT_DIR}/maintenance-remove-unwanted-apps.sh" --device "$DEVICE"
 "${SCRIPT_DIR}/install-apt-sources-stable.sh" --device "$DEVICE"
 "${SCRIPT_DIR}/install-hostname.sh" --device "$DEVICE"
+"${SCRIPT_DIR}/install-systemd.sh" --device "$DEVICE"
 "${SCRIPT_DIR}/install-sysctl-conf.sh" --device "$DEVICE"
 "${SCRIPT_DIR}/install-performance-settings.sh" --device "$DEVICE"
 "${SCRIPT_DIR}/install-install-autonomous.sh" --device "$DEVICE"

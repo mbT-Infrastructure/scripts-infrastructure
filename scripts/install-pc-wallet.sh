@@ -37,16 +37,21 @@ while [[ -n "$1" ]]; do
     shift
 done
 
+"${SCRIPT_DIR}/install-systemctl-target.sh" --device "$DEVICE" --target "graphical.target"
 "${SCRIPT_DIR}/install-base-debian.sh" --device "$DEVICE"
 "${SCRIPT_DIR}/install-locales.sh" --device "$DEVICE"
 "${SCRIPT_DIR}/install-desktop-environment.sh" --device "$DEVICE"
 "${SCRIPT_DIR}/install-apps.sh" --device "$DEVICE" --apps \
     "Electrum Htop MoneroGui NTPClient VerusDesktop"
 "${SCRIPT_DIR}/configure-user.sh" --device "$DEVICE" --groups plugdev --user user
-"${SCRIPT_DIR}/configure-cinnamon.sh" --device "$DEVICE" --user user
 "${SCRIPT_DIR}/configure-default-applications.sh" --device "$DEVICE" --user user
+"${SCRIPT_DIR}/configure-desktop-environment.sh" --device "$DEVICE" --user user
 "${SCRIPT_DIR}/device-run-command.sh" --device "$DEVICE" --command  \
-    "echo 'autologin-user=user' >> /etc/lightdm/lightdm.conf"
+    'cat >> /etc/greetd/config.toml <<EOF
+[initial_session]
+command = "niri-session"
+user = "user"
+'
 "${SCRIPT_DIR}/install-network.sh" --device "$DEVICE"
 "${SCRIPT_DIR}/device-run-command.sh" --device "$DEVICE" --command \
     "curl --silent --location --output /etc/nftables.conf \

@@ -27,6 +27,7 @@ while [[ -n "$1" ]]; do
     shift
 done
 
+"${SCRIPT_DIR}/install-systemctl-target.sh" --device "$DEVICE" --target "multi-user.target"
 "${SCRIPT_DIR}/install-base-debian.sh" --device "$DEVICE"
 "${SCRIPT_DIR}/install-base-apps.sh" --device "$DEVICE"
 "${SCRIPT_DIR}/install-server-apps.sh" --device "$DEVICE"

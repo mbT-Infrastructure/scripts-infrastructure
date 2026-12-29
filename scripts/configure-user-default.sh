@@ -65,10 +65,9 @@ fi
     --user "$USER_USERNAME" "${ADDITIONAL_ARGUMENTS[@]}"
 
 "${SCRIPT_DIR}/configure-autostart.sh" --device "$DEVICE" --user "$USER_USERNAME"
-"${SCRIPT_DIR}/configure-cinnamon.sh" --device "$DEVICE" --user "$USER_USERNAME"
-"${SCRIPT_DIR}/configure-copyq.sh" --device "$DEVICE" --user "$USER_USERNAME"
 "${SCRIPT_DIR}/configure-default-applications.sh" --device "$DEVICE" --user "$USER_USERNAME"
 "${SCRIPT_DIR}/configure-desktop-entries.sh" --device "$DEVICE" --user "$USER_USERNAME"
+"${SCRIPT_DIR}/configure-desktop-environment.sh" --device "$DEVICE" --user "$USER_USERNAME"
 "${SCRIPT_DIR}/configure-git.sh" --device "$DEVICE" --user "$USER_USERNAME"
 "${SCRIPT_DIR}/configure-scanner.sh" --device "$DEVICE" --user "$USER_USERNAME"
 "${SCRIPT_DIR}/configure-tor-browser.sh" --device "$DEVICE" --user "$USER_USERNAME"

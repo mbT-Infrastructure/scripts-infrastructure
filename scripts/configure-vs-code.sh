@@ -32,6 +32,16 @@ while [[ -n "$1" ]]; do
     shift
 done
 
+USER_HOME="/home/${USERNAME}"
+if [[ "$USERNAME" == "root" ]]; then
+    USER_HOME="/root"
+fi
+
 "${SCRIPT_DIR}/configure-apps.sh" --device "$DEVICE" --user "$USERNAME" --apps VSCode --config \
     "https://raw.githubusercontent.com/mbT-Infrastructure/template-config-files/main/debian/\
 vs-code/vs-code.cfg"
+
+"${SCRIPT_DIR}/device-run-command.sh" --device "$DEVICE" --command \
+    "mkdir --parents '${USER_HOME}/.config/Code/User/' \
+    && curl --silent --location --output '${USER_HOME}/.config/Code/User/keybindings.json' \
+    https://github.com/mbT-Infrastructure/template-config-files/raw/refs/heads/main/debian/vs-code/keybindings.json"

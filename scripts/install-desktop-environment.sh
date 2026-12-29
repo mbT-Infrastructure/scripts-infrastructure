@@ -29,9 +29,4 @@ done
 
 echo "Installing desktop environment on device \"$DEVICE\"."
 
-"${SCRIPT_DIR}/device-run-command.sh" --device "$DEVICE" --command \
-    "export DEBIAN_FRONTEND=noninteractive \
-    && apt update -qq && apt install -y -qq cinnamon numlockx \
-    && curl --silent --location --output /etc/lightdm/lightdm.conf \
-    https://raw.githubusercontent.com/mbT-Infrastructure/template-config-files/main/debian/lightdm/\
-lightdm.conf"
+"${SCRIPT_DIR}/install-apps.sh" --device "$DEVICE" --apps "DesktopEnvironment"
